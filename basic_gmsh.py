@@ -4,6 +4,7 @@ import math
 from asteval import Interpreter
 
 from cube_hex_mesh import make_mesh as make_hex
+from cube_hex27_mesh import make_mesh as make_hex27
 from cube_tet_mesh import make_mesh as make_tet
 from cube_pyr_mesh import make_mesh as make_pyr
 from cube_pri_mesh import make_mesh as make_pri
@@ -19,6 +20,7 @@ def math_expr(s):
 
 elements = {
     'hex': ('cube', make_hex),
+    'hex27': ('cube', make_hex27),
     'tet': ('cube', make_tet),
     'pyr': ('cube', make_pyr),
     'pri': ('cube', make_pri),
