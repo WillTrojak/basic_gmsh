@@ -1,6 +1,14 @@
 import argparse
 from math import pi
 
+from asteval import Interpreter
+
+def math_expr(s):
+    aeval = Interpreter()
+    result = aeval(s)
+    if aeval.error:
+        raise argparse.ArgumentTypeError(f'{s!r}: {aeval.error_msg}')
+    return float(result)
 
 def make_geo(l, x0, n):
     lc = l / n
@@ -85,7 +93,7 @@ if __name__ == "__main__":
         description="Generate a Gmsh .geo file for an unstructured tet cube mesh"
     )
     parser.add_argument("-n", "--nx", required=True, type=int)
-    parser.add_argument("-l", default=2 * pi, type=float)
+    parser.add_argument("-l", default=2 * pi, type=math_expr)
     parser.add_argument("-0", "--x0", default=0, type=float)
     parser.add_argument("-q", "--quiet", action="store_true")
 

@@ -1,6 +1,14 @@
 import argparse
 
+from asteval import Interpreter
 import numpy as np
+
+def math_expr(s):
+    aeval = Interpreter()
+    result = aeval(s)
+    if aeval.error:
+        raise argparse.ArgumentTypeError(f'{s!r}: {aeval.error_msg}')
+    return float(result)
 
 def gmsh_header():
     header = '''
@@ -95,7 +103,7 @@ def make_mesh(l, x0, nx):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Make tri based gmsh of square')
     parser.add_argument('-n', '--nx', dest='nx', type=int)
-    parser.add_argument('-l', default=1, dest='l', type=float)
+    parser.add_argument('-l', default=1, dest='l', type=math_expr)
     parser.add_argument('-0', '--x0', default=0, dest='x0', type=float)
 
     args = parser.parse_args()
